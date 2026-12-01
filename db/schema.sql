@@ -3,3 +3,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS registrations_email_unique ON registrations(lo
 CREATE UNIQUE INDEX IF NOT EXISTS registrations_phone_unique ON registrations(phone);
 CREATE INDEX IF NOT EXISTS registrations_created_idx ON registrations(created_at DESC);
 CREATE TABLE IF NOT EXISTS request_limits(key text PRIMARY KEY,window_start timestamptz NOT NULL,hits integer NOT NULL);
+
+-- Additive migration for retry-safe registration and server-side sessions.
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS request_id uuid;
+CREATE UNIQUE INDEX IF NOT EXISTS registrations_request_id_unique ON registrations(request_id) WHERE request_id IS NOT NULL;
+CREATE TABLE IF NOT EXISTS admin_sessions (token_hash text PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL, CHECK (char_length(token_hash)=64));
+CREATE INDEX IF NOT EXISTS admin_sessions_expiry_idx ON admin_sessions(expires_at);
+CREATE INDEX IF NOT EXISTS request_limits_window_idx ON request_limits(window_start);
+CREATE TABLE IF NOT EXISTS admin_audit (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, action text NOT NULL CHECK(action IN ('login','logout','export')), record_count integer CHECK(record_count>=0), created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS admin_audit_created_idx ON admin_audit(created_at DESC);

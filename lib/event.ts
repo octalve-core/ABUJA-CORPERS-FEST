@@ -4,4 +4,6 @@ export const vibeDetails = ['Music, dancing and all the energy.','Good bites, go
 export const venue = "National Centre for Women's Development";
 export const address = '2FXR+R94, Tafawa Balewa Way, Central Business District, Abuja 900103, FCT, Nigeria';
 export const directions = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue+' '+address);
-export const eventStart = process.env.NEXT_PUBLIC_EVENT_START || '2026-12-11T00:00:00+01:00';
+// Confirmed festival start in West Africa Time (UTC+1).
+export const eventStart = '2026-12-11T14:00:00+01:00';
+export const eventTime = '2:00 PM';

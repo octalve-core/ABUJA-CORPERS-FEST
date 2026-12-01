@@ -1,0 +1,2 @@
+'use client';
+export default function AdminError({reset}:{reset:()=>void}){return <main className="admin"><div className="admin-panel login"><h1>Admin service unavailable</h1><p>The database or configuration could not be reached. No attendee information has been displayed.</p><button type="button" className="button" onClick={reset}>Try again</button><p><a href="/admin/login">Return to sign in</a></p></div></main>}

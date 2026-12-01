@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className="footer"><a href="#home"><img src="/festival-logo.webp" alt="Abuja Corpers Fest 2026"/></a><div><strong>#AbujaCorpersFest2026</strong><p>One city. One tribe. One vibe.</p><small>© 2026 Abuja Corpers Fest</small></div><a href="#home">Back to top ↑</a></footer>}

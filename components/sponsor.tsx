@@ -1,0 +1,1 @@
+export default function Sponsor(){return <section className="sponsors section" id="sponsors"><p className="eyebrow">TOGETHER, WE MAKE IT HAPPEN</p><h2>Good vibes. Great partners.</h2><p>Celebrating community, youth and the spirit of service.</p><p className="partner-note">Festival partners will be announced here.</p></section>}

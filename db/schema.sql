@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS registrations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), reference text NOT NULL UNIQUE DEFAULT ('ACF-' || upper(replace(gen_random_uuid()::text,'-',''))), full_name text NOT NULL CHECK (char_length(full_name) BETWEEN 2 AND 120), email text NOT NULL CHECK (char_length(email) <= 254), phone text NOT NULL CHECK (phone ~ '^\+234[0-9]{10}$'), zone text NOT NULL CHECK (zone IN ('Garki 1','Garki 2','Garki 3 / Apo','Wuse 1','Wuse 2','Wuse Zone 3','Wuse Zone 4','Kwali','Kuje','Abaji','Gwagwalada','Kubwa','Karshi','Bwari','Other / Not sure')), vibe text NOT NULL CHECK (vibe IN ('Dance Floor Energy','Good Food & Chill','Meet My Tribe','Games & Good Times')), consent_at timestamptz NOT NULL DEFAULT now(), created_at timestamptz NOT NULL DEFAULT now());
+CREATE UNIQUE INDEX IF NOT EXISTS registrations_email_unique ON registrations(lower(email));
+CREATE UNIQUE INDEX IF NOT EXISTS registrations_phone_unique ON registrations(phone);
+CREATE INDEX IF NOT EXISTS registrations_created_idx ON registrations(created_at DESC);
+CREATE TABLE IF NOT EXISTS request_limits(key text PRIMARY KEY,window_start timestamptz NOT NULL,hits integer NOT NULL);

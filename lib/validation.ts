@@ -1,0 +1,3 @@
+import {z} from 'zod';import {zones,vibes} from './event';
+export function normalizePhone(value:string){const s=value.replace(/[\s().-]/g,'');if(/^0[0-9]{10}$/.test(s))return '+234'+s.slice(1);if(/^234[0-9]{10}$/.test(s))return '+'+s;return s}
+export const registrationSchema=z.object({full_name:z.string().trim().min(2).max(120),email:z.string().trim().email().max(254).transform(v=>v.toLowerCase()),phone:z.string().max(24).transform(normalizePhone).pipe(z.string().regex(/^\+234[0-9]{10}$/,'Enter a valid Nigerian phone number')),zone:z.enum(zones),vibe:z.enum(vibes),consent:z.literal(true),website:z.string().max(0).optional()});

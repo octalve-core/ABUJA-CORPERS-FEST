@@ -44,3 +44,15 @@
   .hero-content{padding-inline:14px}
   .hero-meta{font-size:.59rem}
 }
+
+/* Confirmed festival time, footer branding and end-of-page scroll control. */
+.date-stamp .hero-time{margin-top:6px;font-size:.74rem;letter-spacing:.08em;font-weight:800}
+.footer img{width:115px;height:auto;max-height:68px;object-fit:contain;filter:none;box-shadow:none}
+.footer .developer-credit{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;column-gap:.25em;row-gap:4px;text-align:right;font-size:.82rem;color:var(--cream);line-height:1.5}
+.developer-credit span{display:block;flex-basis:100%;color:var(--lime);font-size:.75rem}
+.developer-credit:hover{text-decoration:underline}
+.back-to-top{position:fixed;z-index:20;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff40;border-radius:50%;background:var(--gold);color:var(--forest);box-shadow:0 3px 12px #00140845}
+.back-to-top:hover{background:var(--lime)}
+@media(max-width:760px){.footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;padding-bottom:76px}.footer img{width:90px}.footer-identity{min-width:0;overflow-wrap:anywhere}.footer .developer-credit{grid-column:1/-1;justify-content:flex-start;text-align:left;border-top:1px solid var(--line);padding-top:14px}.back-to-top{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.date-stamp .hero-time{font-size:.62rem;letter-spacing:.04em}}
+@media(min-width:761px){.footer{padding-right:max(82px,5vw)}}
+@media print{.back-to-top{display:none}}

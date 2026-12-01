@@ -17,7 +17,7 @@ Use Node 22.x and the main branch in Vercel. Set the following in Settings > Env
 
 Generate a random admin password and separate session secret locally, e.g. with Node: `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` (run twice and use different outputs). Store the admin password in a password manager and mark the three credentials sensitive in Vercel. No admin password is hardcoded. Redeploy after changing variables. Configure the canonical domain and redirect aliases to it, because the API deliberately rejects other origins. Preview builds must use a separate test database/credentials and must not access production attendee data.
 
-The additive schema in db/schema.sql has been applied to the dedicated production database. Use festival_app, not the database owner, for runtime. Use an owner only for migrations/approved maintenance. Do not run migrations against unrelated databases.
+The additive schema in db/schema.sql has been applied to the dedicated production database. Use festival_app, not the database owner, for runtime. The deployed festival_app role is restricted to SELECT/INSERT on registrations and admin_audit, SELECT/INSERT/DELETE on admin_sessions, and CRUD on request_limits; it cannot create schema objects. After creating a role in a new environment, apply the same grants and restrictions (see db/runtime-permissions.sql). Use an owner only for migrations/approved maintenance. Do not run migrations against unrelated databases.
 
 ## Routes
 - / — public website, /#register — registration
